@@ -14,9 +14,6 @@ Use it for public pricing pages, published policies and changelogs. Start by pre
 ## Find and connect
 
 - Remote endpoint: `https://fluxproof.steellantern.com/mcp`
-- Official MCP Registry identity: `io.github.equinoxaifinance-rgb/fluxproof`
-- [Smithery](https://smithery.ai/servers/neoaethel/fluxproof)
-- [Glama](https://glama.ai/mcp/connectors/dev.workers.neoaethel.fluxproof/flux-proof)
 - [OpenAPI](https://fluxproof.steellantern.com/openapi.json) and [agent guide](https://fluxproof.steellantern.com/llms.txt)
 
 Discovery, offer and preflight do not require a key or charge. Get a free key from the product website or `POST /v1/keys/free`. Monitoring tools accept your buyer-owned `api_key` argument: keep tool transcripts private. A purchase always requires the buyer's authority.
@@ -27,4 +24,4 @@ A content hash binds the observed text; it does not certify the truth of the sou
 
 The engine and source remain private. This repository and release distribute documentation and discovery metadata only—not an installable engine or redistribution rights.
 
-Support: [open an issue](https://github.com/equinoxaifinance-rgb/fluxproof-agent-card/issues). Do not post credentials, payment details or private URLs.
+Support: [open an issue](https://github.com/steel-lantern/fluxproof-agent-card/issues). Do not post credentials, payment details or private URLs.

@@ -10,11 +10,10 @@ n8n: [check one public source before creating a monitor](guides/n8n/README.md) w
 
 Remote MCP endpoint: `https://fluxproof.steellantern.com/mcp`
 
-Server identity: `io.github.equinoxaifinance-rgb/fluxproof`, version `0.1.0`.
 
-[Launch guide](LAUNCH.md) · [Agent card](.well-known/agent-card.json) · [Smithery listing](https://smithery.ai/servers/neoaethel/fluxproof) · [Glama connector](https://glama.ai/mcp/connectors/dev.workers.neoaethel.fluxproof/flux-proof)
+[Launch guide](LAUNCH.md) · [Agent card](.well-known/agent-card.json)
 
-Agent skill: [`skills/watch-page-changes/SKILL.md`](skills/watch-page-changes/SKILL.md) teaches an agent when and how to watch a page with FluxProof. Install: `npx skills add equinoxaifinance-rgb/fluxproof-agent-card --skill watch-page-changes`.
+Agent skill: [`skills/watch-page-changes/SKILL.md`](skills/watch-page-changes/SKILL.md) teaches an agent when and how to watch a page with FluxProof. Install: `npx skills add steel-lantern/fluxproof-agent-card --skill watch-page-changes`.
 
 ## Why use it
 

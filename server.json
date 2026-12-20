@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.equinoxaifinance-rgb/fluxproof",
+  "name": "io.github.steel-lantern/fluxproof",
   "title": "FluxProof",
   "description": "Evidence-bearing public webpage monitoring with hashes, diffs, signed webhooks, REST, and MCP.",
   "version": "0.3.0",
   "repository": {
-    "url": "https://github.com/equinoxaifinance-rgb/fluxproof-agent-card",
+    "url": "https://github.com/steel-lantern/fluxproof-agent-card",
     "source": "github"
   },
   "websiteUrl": "https://fluxproof.steellantern.com",

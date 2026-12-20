@@ -17,5 +17,5 @@ jobs:
           cat entry.json
           version="$(jq -r .version server.json)"
           remote_url="$(jq -er '.remotes[0].url | select(type == "string" and length > 0)' server.json)"
-          jq -e --arg version "$version" --arg remote_url "$remote_url" '.servers[] | select(.server.name == "io.github.equinoxaifinance-rgb/fluxproof") | select(.server.version == $version) | select(.server.remotes[0].url == $remote_url)' entry.json
+          jq -e --arg name "$(jq -er .name server.json)" --arg version "$version" --arg remote_url "$remote_url" '.servers[] | select(.server.name == $name) | select(.server.version == $version) | select(.server.remotes[0].url == $remote_url)' entry.json
           sha256sum entry.json

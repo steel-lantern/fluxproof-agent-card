@@ -1,11 +1,12 @@
 # Installing FluxProof in Cline (and other MCP clients)
 
-FluxProof is a hosted (remote) MCP server. There is nothing to download, build or run locally.
+FluxProof is a hosted (remote) MCP server. There is nothing to download, build or run.
 
 ## Steps
 
-1. Open Cline's MCP settings file (`cline_mcp_settings.json`) from the MCP Servers panel.
-2. Add this entry inside `mcpServers`:
+1. The person makes a free account at https://fluxproof.steellantern.com/account (an email, no card) and a token at https://fluxproof.steellantern.com/account/ai.
+2. Open Cline's MCP settings file (`cline_mcp_settings.json`) from the MCP Servers panel.
+3. Add this entry inside `mcpServers`, with the token in place of `YOUR_TOKEN`:
 
 ```json
 {
@@ -13,21 +14,23 @@ FluxProof is a hosted (remote) MCP server. There is nothing to download, build o
     "fluxproof": {
       "type": "streamableHttp",
       "url": "https://fluxproof.steellantern.com/mcp",
+      "headers": { "Authorization": "Bearer YOUR_TOKEN" },
       "disabled": false
     }
   }
 }
 ```
 
-3. Save the file. Cline connects and lists the server's tools.
+4. Save the file. Cline connects and lists the tools.
 
-No API key is needed for the free tools. Paid monitors need a Monitor Pass or an evidence plan; see the [README](README.md).
+Without the `headers` line the server still connects: `fluxproof_offer` and a few page tests a day work without a token.
 
 ## Other clients
 
-- Claude Code: `claude mcp add --transport http fluxproof https://fluxproof.steellantern.com/mcp`
-- Any client that supports Streamable HTTP: point it at `https://fluxproof.steellantern.com/mcp`.
+- Claude Code: `claude mcp add --transport http fluxproof https://fluxproof.steellantern.com/claude/mcp`, then sign in when it asks.
+- Codex: `codex mcp add fluxproof --url https://fluxproof.steellantern.com/chatgpt/mcp`, then sign in when it asks.
+- Any other client that can send a header: `https://fluxproof.steellantern.com/mcp` with the same header.
 
 ## Check it works
 
-Ask Cline to list FluxProof's tools. They should appear without any key. Nothing is charged unless you buy a pass.
+Ask: "List my FluxProof pages." A new account has none yet. Then: "Use FluxProof to watch https://example.com/." A token can never pay for anything.

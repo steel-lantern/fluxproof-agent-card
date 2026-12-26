@@ -1,27 +1,21 @@
-# FluxProof: public-page monitoring with evidence
+# FluxProof: prove what a web page said, even after it changes
 
-Public pages change after an agent finishes its research. FluxProof watches the text and returns the source URL, observation time, prior/current hashes, and bounded added/removed excerpts when it observes a change.
+Prices, terms and policies change without a word. FluxProof watches the public pages you name, shows the text before and after, and on the Evidence plans keeps a sealed copy of each change it finds, with a time stamp from an independent time service.
 
-Use it for public pricing pages, published policies and changelogs. Start by preflighting your actual source: pages requiring sign-in or browser JavaScript are outside its coverage.
+- **Free:** 3 pages, once a day, an email when one changes. No card, no end date.
+- **Monitor Pass, $9 for 30 days:** 5 pages every 15 minutes, the full history of changes, signed webhooks.
+- **Evidence Starter, $29 a month:** 25 pages every 15 minutes, 5 of them every minute, a sealed copy of each change it finds. 14 days free with a card.
+- **Evidence Pro, $99 a month:** 150 pages, 30 of them every minute, webhooks.
+- **Records, $49 a month:** one investment adviser's website kept on record, up to 1,000 pages.
 
-- **Free:** one daily monitor for 30 days, 35 total checks including the baseline, latest receipt, no webhook.
-- **$9 once / 30 days:** five monitors, minimum 15-minute interval, 15,000 total checks, change history and timestamped HMAC-signed HTTPS webhooks. No auto-renewal.
-- **Evidence plans, monthly:** Evidence Starter $29 a month (up to 25 pages every 6 hours) and Evidence Pro $99 a month (up to 150 pages hourly, plus signed webhooks), with price floors and email alerts. [Details](https://fluxproof.steellantern.com/evidence?ref=github).
-- **Integrations:** REST, six remote MCP tools at `/mcp` (five on the Claude connector at `/claude/mcp`), browser dashboard and buyer-authorized Stripe payment routes.
+[Open FluxProof](https://fluxproof.steellantern.com/?ref=github) · [Quickstart](QUICKSTART.md) · [Prices today](https://fluxproof.steellantern.com/#pricing)
 
-[Try a public source](https://fluxproof.steellantern.com/quickstart?ref=github) · [Coverage and policies](https://fluxproof.steellantern.com/policies)
+## Use it from an assistant
 
-## Find and connect
+Claude signs in with a button at `https://fluxproof.steellantern.com/claude/mcp`, Codex at `https://fluxproof.steellantern.com/chatgpt/mcp`. Other MCP clients use `https://fluxproof.steellantern.com/mcp` with a [token](https://fluxproof.steellantern.com/account/ai). There are twelve tools; the [README](README.md) lists them.
 
-- Remote endpoint: `https://fluxproof.steellantern.com/mcp`
-- [OpenAPI](https://fluxproof.steellantern.com/openapi.json) and [agent guide](https://fluxproof.steellantern.com/llms.txt)
+## What a copy shows
 
-Discovery, offer and preflight do not require a key or charge. Get a free key from the product website or `POST /v1/keys/free`. Monitoring tools accept your buyer-owned `api_key` argument: keep tool transcripts private. A purchase always requires the buyer's authority.
+A copy shows what the page said when FluxProof looked. It does not say whether that is true. Anyone can check a copy with the [free checker](https://fluxproof.steellantern.com/verify), without an account.
 
-## What the evidence does—and does not—mean
-
-A content hash binds the observed text; it does not certify the truth of the source. Significance is a configured text signal, not a guarantee of business importance. Coverage is public HTML/text/JSON/XML up to 3 MB. There is no JavaScript rendering or sign-in/CAPTCHA bypass. Free and Monitor Pass deliver by dashboard, webhook, REST and MCP; Evidence plans also send email alerts; there is no SMS or mobile push.
-
-The engine and source remain private. This repository and release distribute documentation and discovery metadata only—not an installable engine or redistribution rights.
-
-Support: [open an issue](https://github.com/steel-lantern/fluxproof-agent-card/issues). Do not post credentials, payment details or private URLs.
+Support: bryan@steellantern.com or [an issue](https://github.com/steel-lantern/fluxproof-agent-card/issues). Never post keys, payment details or private addresses.

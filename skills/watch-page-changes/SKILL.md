@@ -1,13 +1,11 @@
 ---
 name: watch-page-changes
-description: Watch a public web page (pricing, policy, changelog, terms) and get hashed before/after evidence when its meaningful text changes, through FluxProof. Use when a user wants to know when a page changes, or needs proof of what a page said before and after. Free for one page for 30 days; $9 for five pages for 30 days.
+description: Watch a public web page (pricing, terms, policy, changelog) with FluxProof, see what changed with the text before and after, and get dated copies. Use when someone wants to know when a page changes, asks what changed on the pages they watch, or needs to show what a page said and when. Free for three pages.
 ---
 
-# Watch public pages for changes with FluxProof
+# Watch public pages with FluxProof
 
-Use this skill when the user wants to be told when a public page changes (a competitor's pricing, a vendor's terms, a changelog, a regulation page), or needs evidence of what changed. FluxProof normalizes the page so layout and footer churn is ignored. Each change comes with the prior and current SHA-256 hashes, the observation time and short added/removed excerpts.
-
-It proves that the normalized public text changed between two observations. It does not prove why the page changed or who changed it.
+Use this when someone wants to be told when a public page changes (a competitor's prices, a supplier's terms, a changelog, a regulator's page), or needs to show what a page said on a date.
 
 ## 1. Connect
 
@@ -17,21 +15,28 @@ Remote MCP server (Streamable HTTP):
 https://fluxproof.steellantern.com/mcp
 ```
 
-Free tools: `fluxproof_preflight` (can this page be watched?), `fluxproof_offer` (plans and prices) and `fluxproof_get_free_key` (a free key, shown once). The tools `fluxproof_create_monitor`, `fluxproof_check_now` and `fluxproof_list_changes` need the user's API key in their arguments, so keep those transcripts private.
+The person makes a free account at https://fluxproof.steellantern.com/account (an email, no card), then a token at https://fluxproof.steellantern.com/account/ai. Send it as `Authorization: Bearer <token>`. Choose "Read and watch" to start watching pages, "Read only" to only look. Never ask the person to paste a token into the chat; it belongs in the client's settings. Claude (`https://fluxproof.steellantern.com/claude/mcp`) and Codex (`https://fluxproof.steellantern.com/chatgpt/mcp`) sign in with a button instead.
 
-## 2. Check the page first (free)
+## 2. Start watching
 
-Call `fluxproof_preflight` with the URL. If the page can't be read, tell the user and stop.
+1. `fluxproof_preflight` with the full address tests whether the page can be read. If it cannot, say so and stop.
+2. `fluxproof_create_monitor` with `url` and a `label` starts watching. Optional: `watch_terms` such as `["price"]`, `part` to compare only one part of the page, `alert_when` for a text that appears or disappears.
 
-## 3. Start watching
+The first look saves how the page reads now. It is not a change. Each call adds a page, so do not repeat it for the same address: `fluxproof_list_monitors` shows what is watched already.
 
-- **Free:** call `fluxproof_get_free_key`, or `POST https://fluxproof.steellantern.com/v1/keys/free`. Either returns a key, shown once; give it to the user. The free plan covers one page, checked daily for 30 days, with the latest change only and no webhook.
-- **Paid (needs the user's approval):** $9 once covers 30 days, five pages, checks every 15 minutes, full history and signed webhooks. The user can buy on https://fluxproof.steellantern.com/, or an agent with the user's payment authority calls `POST /v1/passes`. That returns a Stripe MPP 402 challenge, and nothing is charged if the page can't be read.
+A free account watches three pages once a day. Paid plans look every 15 minutes and can look at chosen pages every minute (`fluxproof_update_monitor` with `every_minute`). `fluxproof_offer` gives today's prices. Only the person can buy a plan.
 
-Then create the monitor with `fluxproof_create_monitor` (or `POST /v1/monitors`), passing `url`, a `label`, and optional `watch_terms` such as `["price"]`. The first check is only a baseline, not a change.
+## 3. Say what changed
 
-## 4. Report changes
+- "What is new?": `fluxproof_list_changes` with `since`, for all pages at once.
+- One page: `fluxproof_list_changes` with its `monitor_id`.
+- "Look now": `fluxproof_check_now`.
+- A dated copy: `fluxproof_get_proof`, on Evidence and Records plans. Each download link works for an hour.
 
-Use `fluxproof_list_changes`. Report what changed using the excerpts, give the observation times and keep the hashes as evidence. Say plainly when nothing meaningful changed.
+Give the text before and after, and the time it was seen. When nothing changed, say that. A change says what the page showed when FluxProof looked; it does not say why it changed or whether it is true.
 
-Contracts: [OpenAPI](https://fluxproof.steellantern.com/openapi.json), [offers](https://fluxproof.steellantern.com/.well-known/agent-commerce.json), [policies](https://fluxproof.steellantern.com/policies).
+## 4. Fewer emails
+
+`fluxproof_set_alerts` sets how many alert emails go out in 24 hours, on the Evidence plans. What does not fit waits and comes in one email.
+
+More: [API](https://fluxproof.steellantern.com/openapi.json), [policies](https://fluxproof.steellantern.com/policies).

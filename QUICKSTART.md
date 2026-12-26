@@ -1,51 +1,65 @@
-# Connect to FluxProof
+# Start with FluxProof
 
-For the complete guide, open [FluxProof Quickstart](https://fluxproof.steellantern.com/quickstart?ref=github).
+The full guide is the [FluxProof Quickstart](https://fluxproof.steellantern.com/quickstart?ref=github).
 
-## Remote MCP
+## 1. Make a free account
 
-Add a remote **Streamable HTTP** server in your MCP client:
+A person signs up with an email at [fluxproof.steellantern.com/account](https://fluxproof.steellantern.com/account?ref=github). No card, no end date. A free account watches three pages, looks at each once a day, and mails you when one changes.
+
+## 2. Connect your assistant
+
+**Claude** signs in with a button. Add this address as a custom connector:
+
+```text
+https://fluxproof.steellantern.com/claude/mcp
+```
+
+**Codex** signs in too:
+
+```bash
+codex mcp add fluxproof --url https://fluxproof.steellantern.com/chatgpt/mcp
+```
+
+**Clients that send a token** (Streamable HTTP):
 
 ```text
 https://fluxproof.steellantern.com/mcp
 ```
 
+Make a token at [Tokens for AI assistants](https://fluxproof.steellantern.com/account/ai) and send it as `Authorization: Bearer <token>`. **Read only** sees your pages, what changed and your saved copies. **Read and watch** also tests a page, starts watching one, looks at it now, pauses it, and changes how it is watched. No token can sign in, pay, cancel or delete.
 
-Start with `fluxproof_preflight` using a public `url`, then `fluxproof_offer`. Neither tool charges. `fluxproof_get_free_key` returns a free key (one page, checked daily for 30 days, no card), shown once. The three authenticated tools are `fluxproof_create_monitor`, `fluxproof_check_now`, and `fluxproof_list_changes`. They currently accept the buyer's `api_key` in tool arguments, so keep tool transcripts private and configure secret handling in your client.
+`fluxproof_offer` and a few page tests a day work without a token.
+
+## 3. Watch a page
+
+Ask your assistant: "Use FluxProof to watch https://example.com/pricing."
+
+The first look saves how the page reads now. It is not a change. After that, "What changed on my pages this week?" shows each change with the text before and after.
 
 ## REST
+
+A page test needs no key:
 
 ```bash
 curl -X POST https://fluxproof.steellantern.com/v1/preflight \
   -H 'Content-Type: application/json' \
   -d '{"url":"https://example.com"}'
+```
 
-curl -X POST https://fluxproof.steellantern.com/v1/keys/free
+The rest of the API uses the key of a paid plan:
 
-# Store the returned key securely in FLUXPROOF_API_KEY.
+```bash
 curl -X POST https://fluxproof.steellantern.com/v1/monitors \
   -H "Authorization: Bearer $FLUXPROOF_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"url":"https://example.com","label":"My source","watch_terms":["price"]}'
+  -d '{"url":"https://example.com/pricing","label":"Pricing","watch_terms":["price"],"interval_minutes":15}'
 ```
 
-Save the returned monitor ID. A first baseline is not a change alert. Later observations produce change history when normalized text differs.
+Paid plans look every 15 minutes. Evidence plans look at chosen pages every minute and save a sealed, dated copy of each change they find. [Plans and prices today](https://fluxproof.steellantern.com/#pricing).
 
-If the create call fails (for example the source was down) and a retry says the monitor limit is reached, list your monitors and delete the stranded one, then try again:
+## A pass bought by an agent
 
-```bash
-curl https://fluxproof.steellantern.com/v1/monitors \
-  -H "Authorization: Bearer $FLUXPROOF_API_KEY"
-
-curl -X DELETE https://fluxproof.steellantern.com/v1/monitors/MONITOR_ID \
-  -H "Authorization: Bearer $FLUXPROOF_API_KEY"
-```
-
-Free keys have one source at daily cadence for 30 days: 35 checks in total (30 scheduled including the baseline, plus five manual), latest receipt only and no webhook. Paid access costs $9 once for 30 days: five monitors, 15,000 total checks, minimum 15-minute cadence, history and signed webhooks. Purchase through the [product page](https://fluxproof.steellantern.com/?ref=github) or the buyer-authorized Stripe MPP API.
-
-## Paid pass for agents
-
-An agent with the buyer's payment authority buys a pass with one call. FluxProof first checks the source; if it can't be read you get `424` and no charge. Otherwise you get a `402` Stripe payment challenge; retry the same request with the payment credential to receive `201` and the paid API key. The `idempotency_key` must be 24 to 120 characters of `A-Z a-z 0-9 _ -`; reuse it on the retry.
+An agent with its owner's authority to pay can buy the $9 Monitor Pass (30 days, 5 pages) in one call. FluxProof tests the page first; if it cannot be read, you get `424` and no charge. Otherwise you get a `402` Stripe payment challenge. Send the same request again with the payment credential and you get `201` and the key. The `idempotency_key` is 24 to 120 characters of `A-Z a-z 0-9 _ -`; use the same one again when you retry.
 
 ```bash
 curl -X POST https://fluxproof.steellantern.com/v1/passes \
@@ -53,18 +67,8 @@ curl -X POST https://fluxproof.steellantern.com/v1/passes \
   -d '{"url":"https://example.com","idempotency_key":"'"$(openssl rand -hex 16)"'"}'
 ```
 
-Paid monitors accept `interval_minutes` down to 15. Ask for it explicitly:
+## More
 
-```bash
-curl -X POST https://fluxproof.steellantern.com/v1/monitors \
-  -H "Authorization: Bearer $FLUXPROOF_PAID_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"url":"https://example.com/pricing","label":"Pricing","watch_terms":["price"],"interval_minutes":15}'
-```
+[API](https://fluxproof.steellantern.com/openapi.json) · [Offers for programs](https://fluxproof.steellantern.com/.well-known/agent-commerce.json) · [MCP card](https://fluxproof.steellantern.com/.well-known/mcp/server-card.json) · [Policies](https://fluxproof.steellantern.com/policies)
 
-- [OpenAPI specification](https://fluxproof.steellantern.com/openapi.json)
-- [Machine-readable offers](https://fluxproof.steellantern.com/.well-known/agent-commerce.json)
-- [MCP card](https://fluxproof.steellantern.com/.well-known/mcp/server-card.json)
-- [Policies and coverage](https://fluxproof.steellantern.com/policies)
-
-This repository distributes documentation and metadata only. It does not include the commercial service engine or grant rights to redistribute it.
+This repository holds documentation, metadata and examples. The FluxProof service itself is not in it.

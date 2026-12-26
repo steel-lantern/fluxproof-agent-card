@@ -8,7 +8,7 @@
 2. Read the note, then open **Choose input** and enter a public URL. Never include a key, private document URL or secret query parameter.
 3. Leave the workflow unpublished and execute it manually. Inspect the final node's JSON rather than treating a green n8n execution indicator as proof of a readable source.
 4. `source_readable_not_monitored` means one valid observation was returned. `monitorCreated` and `paymentAttempted` remain false; `changeState` stays `not_observed`.
-5. Choose a free key or explicitly authorized paid access separately in the setup guide. Create a baseline before interpreting changes. Never paste a key into this recipe.
+5. To watch the page, make a [free account](https://fluxproof.steellantern.com/account) or pick a plan, outside this recipe. The first look is not a change. Never paste a key or token into this recipe.
 
 ## Result contract
 
@@ -28,6 +28,6 @@ See the live [API contract](https://fluxproof.steellantern.com/openapi.json) for
 
 ## License
 
-The original client wrapper and this guide are [MIT licensed](LICENSE). This is a narrow exception to the repository's all-rights-reserved notice. Copying, modification and redistribution of these wrapper files are allowed; the hosted service, private monitoring engine, paid history, upstream data/docs, n8n itself and account/payment rights are excluded.
+The original client wrapper and this guide are [MIT licensed](LICENSE). Copying, modification and redistribution of these wrapper files are allowed; the hosted service, private monitoring engine, paid history, upstream data/docs, n8n itself and account/payment rights are excluded.
 
 Workflow SHA-256: `e56f50cf5f71f855934b3a2838941f3be468aaefe038c1e66d9ee1bd6ee990a6`.

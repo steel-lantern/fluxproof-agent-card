@@ -2,7 +2,7 @@
 // Local stdio MCP server for FluxProof. It is a thin client: every tool call is
 // sent to the hosted FluxProof service, which does the fetching, monitoring and
 // billing. Nothing is stored locally. Set FLUXPROOF_API_KEY to send a key as a
-// bearer token instead of passing api_key in tool arguments.
+// bearer token: a token from https://fluxproof.steellantern.com/account/ai, or the key of a paid plan.
 import { readFile } from "node:fs/promises";
 import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -47,7 +47,7 @@ export async function listTools({ fetchImpl = fetch } = {}) {
 }
 
 export function createServer(options = {}) {
-  const server = new Server({ name: "fluxproof", version: "0.1.0" }, { capabilities: { tools: {} } });
+  const server = new Server({ name: "fluxproof", version: "0.2.0" }, { capabilities: { tools: {} } });
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: await listTools(options) }));
   server.setRequestHandler(CallToolRequestSchema, async (request) =>
     callHosted(request.params.name, request.params.arguments, options));

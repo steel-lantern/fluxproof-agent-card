@@ -3,7 +3,7 @@
   "description": "Watches public web pages and shows what changed, with the text before and after and the time it was seen. On the Evidence plans it keeps sealed copies with an independent time stamp.",
   "url": "https://fluxproof.steellantern.com",
   "version": "0.2.0",
-  "documentationUrl": "https://fluxproof.steellantern.com/quickstart",
+  "documentationUrl": "https://fluxproof.steellantern.com/docs",
   "provider": {
     "organization": "Steel Lantern",
     "url": "https://steellantern.com"

@@ -16,6 +16,6 @@ Claude signs in with a button at `https://fluxproof.steellantern.com/claude/mcp`
 
 ## What a copy shows
 
-A copy shows what the page said when FluxProof looked. It does not say whether that is true. Anyone can check a copy with the [free checker](https://fluxproof.steellantern.com/verify), without an account.
+A copy shows what the page said and when, with our signature and a date from an independent time service. Anyone can check a copy with the [free checker](https://fluxproof.steellantern.com/verify), without an account.
 
 Support: bryan@steellantern.com or [an issue](https://github.com/steel-lantern/fluxproof-agent-card/issues). Never post keys, payment details or private addresses.

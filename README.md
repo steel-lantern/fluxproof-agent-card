@@ -65,7 +65,7 @@ It says whether a page can be watched. It creates nothing and charges nothing. T
 
 ## What it reads
 
-Public HTTP and HTTPS pages: text, HTML, JSON and XML up to 3 MB. On the Evidence plans, pages that are built by scripts or refuse plain requests are opened in a full browser, at most once an hour. FluxProof never signs in to a site and never solves a bot check. A copy shows what the page said when we looked; it does not say whether that is true.
+Public HTTP and HTTPS pages: text, HTML, JSON and XML up to 3 MB. On the Evidence plans, pages that are built by scripts or refuse plain requests are opened in a full browser, about once an hour. FluxProof reads what the public sees, without signing in.
 
 ## Support and licence
 

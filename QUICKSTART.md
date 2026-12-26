@@ -1,6 +1,6 @@
 # Start with FluxProof
 
-The full guide is the [FluxProof Quickstart](https://fluxproof.steellantern.com/quickstart?ref=github).
+The full guide is the [FluxProof developer page](https://fluxproof.steellantern.com/docs?ref=github).
 
 ## 1. Make a free account
 

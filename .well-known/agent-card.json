@@ -79,6 +79,6 @@
     "openapi": "https://fluxproof.steellantern.com/openapi.json",
     "llms": "https://fluxproof.steellantern.com/llms.txt"
   },
-  "limits": "Public pages only. Never signs in to a site and never solves a bot check. On the Evidence plans, pages built by scripts are opened in a full browser, at most once an hour. A copy shows what the page said when FluxProof looked; it does not say whether that is true.",
+  "limits": "Reads the pages anyone can open without a login. On the Evidence plans, pages built by scripts are opened in a full browser, about once an hour. Each copy shows what the page said at that moment.",
   "status": "available"
 }
